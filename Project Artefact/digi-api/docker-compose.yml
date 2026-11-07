@@ -1,0 +1,17 @@
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: digiphy_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: digiphy_user
+      POSTGRES_PASSWORD: digiphy_password
+      POSTGRES_DB: digiphy_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
